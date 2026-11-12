@@ -1,6 +1,7 @@
-import Countdown from './Countdown'
+import Content from './components/Content'
+import Header from './components/Header'
+import Pictures from './components/Pictures'
 
-import styles from './App.module.css'
 
 
 
@@ -8,14 +9,8 @@ function App() {
 
   return (
     <>
-      <h1>Willkommen</h1>
-
-      <div className={styles.cardcontainer}>
-
-        <Countdown title="susi" text="super susi" image="https://picsum.photos/200/300" />
-
-
-      </div>
+      <Header />
+      <Content />
 
     </>
   )
