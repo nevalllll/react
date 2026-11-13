@@ -1,6 +1,4 @@
-import Content from './components/Content'
-import Header from './components/Header'
-import Pictures from './components/Pictures'
+import School from './components/School'
 
 
 
@@ -9,8 +7,9 @@ function App() {
 
   return (
     <>
-      <Header />
-      <Content />
+      <h1>Demo</h1>
+      <School name="My School" subjects={['mathe', 'english', 'deutsch']} />
+      <School name="Another School" subjects={['biologie', 'chemie', 'physik']} />
 
     </>
   )
