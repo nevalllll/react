@@ -1,0 +1,1 @@
+GET https://api.openligadb.de/getgoalgetters/wm26/2026
