@@ -1,4 +1,3 @@
-
 import React from 'react'
 import styles from './Football.module.css'
 import Player from './Player'
@@ -15,7 +14,6 @@ export default function Football({ }: Props) {
 
     const [players, setPlayers] = React.useState<GoalGetter[]>([])
     const [search, setSearch] = React.useState('')
-    const [minimumGoals, setMinimumGoals] = React.useState(0)
     const [sort, setSort] = React.useState('high')
 
     React.useEffect(() => {
@@ -26,8 +24,7 @@ export default function Football({ }: Props) {
 
     // Spieler filtern
     const filteredPlayers = players.filter(player =>
-        player.goalGetterName.toLowerCase().includes(search.toLowerCase()) &&
-        player.goalCount >= minimumGoals
+        player.goalGetterName.toLowerCase().includes(search.toLowerCase())
     )
 
     // Spieler sortieren
@@ -51,39 +48,47 @@ export default function Football({ }: Props) {
 
             <h2>Total Goals: {totalGoals}</h2>
 
-            <input
-                type="text"
-                placeholder="Search player..."
-                value={search}
-                onChange={(event) => setSearch(event.target.value)}
-            />
+            <div className={styles.controls}>
 
-            <h3>Filter by goals</h3>
+                <input
+                    className={styles.search}
+                    type="text"
+                    placeholder="Search for a player..."
+                    value={search}
+                    onChange={(event) => setSearch(event.target.value)}
+                />
 
-            <button onClick={() => setMinimumGoals(0)}>All</button>
-            <button onClick={() => setMinimumGoals(1)}>1+ Goals</button>
-            <button onClick={() => setMinimumGoals(2)}>2+ Goals</button>
-            <button onClick={() => setMinimumGoals(3)}>3+ Goals</button>
+                <div className={styles.sortButtons}>
+                    <button
+                        className={sort === 'high' ? styles.active : ''}
+                        onClick={() => setSort('high')}
+                    >
+                        Most goals ↓
+                    </button>
 
-            <h3>Sort players</h3>
+                    <button
+                        className={sort === 'low' ? styles.active : ''}
+                        onClick={() => setSort('low')}
+                    >
+                        Least goals ↑
+                    </button>
+                </div>
 
-            <button onClick={() => setSort('high')}>
-                Most goals
-            </button>
+            </div>
 
-            <button onClick={() => setSort('low')}>
-                Least goals
-            </button>
-
-            <p>Players found: {filteredPlayers.length}</p>
+            <p className={styles.found}>
+                Players found: {filteredPlayers.length}
+            </p>
 
             <div className={styles.players}>
-                {filteredPlayers.map((player, index) => (
+                {filteredPlayers.map((player) => (
                     <Player
                         key={player.goalGetterId}
                         name={player.goalGetterName}
                         goals={player.goalCount}
-                        ranking={index + 1}
+                        ranking={players
+                            .sort((a, b) => b.goalCount - a.goalCount)
+                            .findIndex(p => p.goalGetterId === player.goalGetterId) + 1}
                     />
                 ))}
             </div>

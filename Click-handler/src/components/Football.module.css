@@ -1,9 +1,67 @@
 .football {
-    background-color: gray;
-    color: black;
-    padding: 30px;
+    background-color: #e8e8e8;
+    color: #202020;
+    padding: 40px 30px;
     text-align: center;
+    min-height: 100vh;
+    box-sizing: border-box;
+    width: 100%;
     margin: -10px;
+}
+
+.controls {
+    max-width: 650px;
+    margin: 35px auto 15px auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.search {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 15px 20px;
+    border-radius: 12px;
+    border: 1px solid #cccccc;
+    background-color: white;
+    font-size: 16px;
+    outline: none;
+}
+
+.search:focus {
+    border: 1px solid #222222;
+}
+
+.sortButtons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.sortButtons button {
+    padding: 12px 22px;
+    border: 1px solid #cccccc;
+    border-radius: 10px;
+    background-color: white;
+    color: #333333;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.sortButtons button:hover {
+    background-color: #dddddd;
+}
+
+.sortButtons .active {
+    background-color: #202020;
+    color: white;
+    border-color: #202020;
+}
+
+.found {
+    color: #666666;
+    margin-bottom: 25px;
 }
 
 .players {
